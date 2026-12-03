@@ -1,0 +1,26 @@
+/* Compact storefront cards. Existing product, cart and comparison actions are unchanged. */
+body[data-page=productos] #productGrid.grid{gap:12px!important;align-items:stretch!important}
+body[data-page=productos] .catalog-page .product{border-radius:13px!important;box-shadow:0 3px 10px #1739570b!important;position:relative!important}
+body[data-page=productos] .catalog-page .product .photo,body[data-page=productos] .catalog-page .product .photo.missing-photo{aspect-ratio:5/4!important;height:auto!important}
+body[data-page=productos] .catalog-page .product .photo-open{padding:8px!important}
+body[data-page=productos] .catalog-page .product .photo-inspect{display:none!important}
+body[data-page=productos] .catalog-page .product-body{position:relative!important;overflow:visible!important;padding:12px 10px 10px!important;gap:5px!important}
+body[data-page=productos] .catalog-page .product-body h3{min-height:0!important;font-size:13px!important;line-height:1.3!important}
+body[data-page=productos] .catalog-page .product-body .category{font-size:9px!important;line-height:1.2!important}
+body[data-page=productos] .catalog-page .product-body .price-current{font-size:21px!important;line-height:1.15!important}
+body[data-page=productos] .catalog-page .product-body .stock{font-size:11px!important}
+body[data-page=productos] .catalog-page .product-actions{position:absolute!important;right:8px!important;top:-22px!important;z-index:3!important;padding:0!important;margin:0!important;width:auto!important;display:block!important}
+body[data-page=productos] .catalog-page .product-actions .btn:not(:disabled){width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;box-shadow:0 3px 8px #14395830!important;font-size:0!important}
+body[data-page=productos] .catalog-page .product-actions .btn:not(:disabled)>svg,body[data-page=productos] .catalog-page .product-actions .btn:not(:disabled)>span{display:none!important}
+body[data-page=productos] .catalog-page .product-actions .btn:not(:disabled)::after{content:"+";font-size:29px;line-height:1;font-weight:600;color:#fff}
+body[data-page=productos] .catalog-page .product-actions .btn.gc-added:not(:disabled)::after{content:"✓";font-size:24px}
+body[data-page=productos] .catalog-page .product.out .product-actions{position:static!important;width:100%!important}
+body[data-page=productos] .catalog-page .product-actions .btn:disabled{min-height:28px!important;border-radius:8px!important;font-size:11px!important;padding:3px 8px!important}
+@media(max-width:760px){
+body[data-page=productos] #productGrid.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+body[data-page=productos] .catalog-page .product-body{padding:11px 8px 9px!important}
+body[data-page=productos] .catalog-page .product-body h3{font-size:12px!important}
+body[data-page=productos] .catalog-page .product-body .price-current{font-size:19px!important}
+body[data-page=productos] .catalog-page .product .tag{font-size:9px!important;padding:4px 6px!important}
+body[data-page=productos] .catalog-page .product .compare-toggle{width:31px!important;height:31px!important}
+}
