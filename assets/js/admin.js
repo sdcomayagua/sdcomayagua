@@ -527,6 +527,7 @@ async function save(e){
   const discountRules=C.withoutShippingFlag(p.discounts);
   const isKit=/\bmo[bv]ilador(?:es)?\b/i.test(p.name);
   p.discounts=[discountRules,freeShipping?'ENVIOGRATIS':isKit?'ENVIOCOSTO':''].filter(Boolean).join(',');
+  try{if(window.GC_POS)p.discounts=window.GC_POS.mergeBarcode(p.discounts,p.id);}catch(error){$('formMessage').textContent=error.message;return;}
   if(p.discounts.length>250){$('formMessage').textContent='Reducí los descuentos por cantidad para guardar la marca de envío gratis.';return;}
   p.codAllowed=formField(f,'codAllowed').value==='SI';
  p.active=formField(f,'active').value==='SI';
