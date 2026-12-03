@@ -1,5 +1,5 @@
 /* Gamer Comayagua · offline público. Nunca se guardan sesiones, Admin ni API de Sheets. */
-const CACHE='gc-public-shell-20261116-v2',PREFIX='gc-public-shell-';
+const CACHE='gc-public-shell-20261203-pos',PREFIX='gc-public-shell-';
 const SHELL=['offline.html','assets/img/pwa-icon.svg','assets/img/logo-rojo.webp'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));
@@ -11,7 +11,7 @@ const root=new URL(self.registration.scope);
 function privatePath(path){
  return /(?:^|\/)(?:admin\.html|apps-script|api|panel)(?:\/|$)/i.test(path)||
  /(?:^|\/)data\//i.test(path)||
- /(?:^|\/)(?:admin|finance|operation|account)[^/]*\.(?:js|json|html)$/i.test(path);
+ /(?:^|\/)(?:admin|finance|operation|account|pos|gc-pos)[^/]*\.(?:js|json|html)$/i.test(path);
 }
 function safeStatic(path){
  return /\/assets\/(?:css|js|img)\//.test(path)&&/\.(?:js|css|png|svg|webp|jpg|jpeg)$/i.test(path);
