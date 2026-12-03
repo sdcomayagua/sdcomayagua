@@ -324,9 +324,9 @@ function showProduct(id){
  updateEditorCode();
  $('formOverlay').hidden=false;document.body.style.overflow='hidden';
  $('productEditorBody').scrollTop=0;
- editorBaseline=editorSnapshot();
  formField(f,'name').focus({preventScroll:true});
  editorEvent('open',{id:p.id});
+ editorBaseline=editorSnapshot();
 }
 function updateEditorCode(){
  const f=$('productForm'),field=formField(f,'code'),category=formField(f,'category').value.trim(),codes=window.GC_CODES;
